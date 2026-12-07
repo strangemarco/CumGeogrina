@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="starlight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>¡Feliz Cumpleaños, Georgina! ✨ | Carta Especial</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238ab4ff'/%3E%3Cstop offset='100%25' stop-color='%23ff6b9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1024' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M38 16a16 16 0 1 0 10 28 13 13 0 1 1-10-28z' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='22' r='3' fill='%23ffd479'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- Animate.css for extra Bootstrap-friendly animations -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro-locked">
+  <!-- Background Starfield & Fireworks Canvas -->
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Gradient Orbs -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       INTRO OVERLAY: LUXURY WAX-SEALED ENVELOPE
+       ========================================================= -->
+  <section id="introOverlay" class="intro-overlay" aria-label="Sobre de cumpleaños para Georgina">
+    <div class="intro-content text-center px-3">
+      <div class="intro-kicker mb-3 animate__animated animate__fadeInDown">
+        <span class="hyphen-badge">
+          <i class="bi bi-stars me-1"></i> EDICIÓN ESPECIAL PARA GEORGINA <i class="bi bi-stars ms-1"></i>
+        </span>
+      </div>
+
+      <h1 class="intro-title mb-2 animate__animated animate__fadeIn">
+        Tienes una carta especial
+      </h1>
+      <p class="intro-subtitle mb-4 animate__animated animate__fadeIn animate__delay-1s">
+        Toca el sello lunar para abrir tu regalo y encender la música ✨
+      </p>
+
+      <!-- 3D Envelope -->
+      <div
+        id="envelopeWrapper"
+        class="envelope-wrapper mx-auto my-4"
+        role="button"
+        tabindex="0"
+        aria-label="Abrir sobre de cumpleaños"
+      >
+        <div class="envelope-glow"></div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="letter-mini-tag">G — DAY</span>
+            <p class="letter-mini-title">¡Feliz Cumpleaños!</p>
+            <span class="letter-mini-sub">Georgina ✨</span>
+          </div>
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Wax Seal Button -->
+          <div class="wax-seal" id="waxSeal">
+            <div class="wax-seal-inner">
+              <span class="seal-symbol">☾ - ☽</span>
+              <span class="seal-text">ABRIR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+        <button id="openEnvelopeBtn" class="btn btn-celestial btn-lg px-4 py-2 rounded-pill">
+          <i class="bi bi-envelope-open-heart me-2"></i>Abrir mi Carta con Música
+        </button>
+        <button id="openSilentBtn" class="btn btn-outline-light btn-sm rounded-pill px-3 opacity-75">
+          Abrir sin iniciar música todavía
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC NAVBAR (Bootstrap 5)
+       ========================================================= -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <span class="brand-emblem">☾</span>
+        <span class="brand-text">GEORGINA <span class="brand-hyphen">—</span> DAY</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <!-- Lightstick Theme Cycle Button -->
+        <button
+          id="themeToggleBtn"
+          class="btn btn-sm btn-glass rounded-pill px-3"
+          type="button"
+          data-bs-toggle="tooltip"
+          data-bs-placement="bottom"
+          title="Cambiar brillo modo Lightstick"
+        >
+          <i class="bi bi-magic me-1"></i>
+          <span class="d-none d-sm-inline" id="themeLabel">Starlight</span>
+        </button>
+
+        <!-- Quick Confetti Button -->
+        <button
+          id="navConfettiBtn"
+          class="btn btn-sm btn-celestial-sm rounded-circle"
+          type="button"
+          aria-label="Lanzar confeti"
+          data-bs-toggle="tooltip"
+          data-bs-placement="bottom"
+          title="¡Lanzar confeti!"
+        >
+          <i class="bi bi-balloon-heart-fill"></i>
+        </button>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Menú"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#soundtrack">Tu Canción</a></li>
+          <li class="nav-item"><a class="nav-link" href="#carta">La Carta</a></li>
+          <li class="nav-item"><a class="nav-link" href="#siete-estrellas">7 Estrellas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#photocard-zone">Photocard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pastel">Pastel</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="mainExperience">
+
+    <!-- -------------------------------------------------------
+         1. HERO SECTION
+         ------------------------------------------------------- -->
+    <section id="hero" class="hero-section d-flex align-items-center min-vh-100">
+      <div class="container py-5 mt-5">
+        <div class="row align-items-center gy-5">
+          <!-- Hero Left: Greeting & Typewriter -->
+          <div class="col-lg-7 text-center text-lg-start reveal-on-scroll">
+            <div class="d-inline-flex align-items-center gap-2 hero-pill mb-3">
+              <span class="pulse-dot"></span>
+              <span>CELEBRANDO TU VIDA • ENGENE EDITION</span>
+              <i class="bi bi-moon-stars-fill text-accent"></i>
+            </div>
+
+            <h1 class="hero-title mb-3">
+              ¡Feliz Cumpleaños,<br />
+              <span class="gradient-name">Georgina</span>!
+            </h1>
+
+            <p class="hero-typewriter mb-4">
+              <span id="typewriterText"></span><span class="type-cursor">|</span>
+            </p>
+
+            <p class="hero-lead mb-4">
+              Hoy el universo se detiene un poquito para celebrar a una persona increíble.
+              Esta carta interactiva fue hecha pensando en tu sonrisa, en la magia de
+              <strong>ENHYPEN</strong> y en esa canción que tanto te encanta.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-4">
+              <a href="#carta" class="btn btn-celestial btn-lg rounded-pill px-4">
+                <i class="bi bi-envelope-paper-heart me-2"></i>Leer tu Carta
+              </a>
+              <button id="heroPlaySongBtn" class="btn btn-glass btn-lg rounded-pill px-4" type="button">
+                <i class="bi bi-vinyl-fill me-2 spin-slow-icon"></i>
+                <span id="heroPlayText">Escuchar tu Canción</span>
+              </button>
+              <button
+                class="btn btn-outline-celestial btn-lg rounded-pill px-4"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#photocardModal"
+              >
+                <i class="bi bi-stars me-2"></i>Ver tu Photocard
+              </button>
+            </div>
+
+            <!-- Quick Stats / Vibes Row -->
+            <div class="row g-3 mt-2 hero-badges-row">
+              <div class="col-4">
+                <div class="mini-stat-card">
+                  <i class="bi bi-music-note-beamed stat-icon"></i>
+                  <span class="stat-val">100%</span>
+                  <span class="stat-lbl">Buena Vibra</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="mini-stat-card">
+                  <i class="bi bi-stars stat-icon"></i>
+                  <span class="stat-val">7</span>
+                  <span class="stat-lbl">Deseos ENGENE</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="mini-stat-card">
+                  <i class="bi bi-heart-fill stat-icon"></i>
+                  <span class="stat-val">∞</span>
+                  <span class="stat-lbl">Amistad Real</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right: 3D Interactive Holographic Portrait -->
+          <div class="col-lg-5 d-flex justify-content-center reveal-on-scroll">
+            <div class="portrait-stage" id="heroTiltCard">
+              <!-- Orbiting Celestial Rings -->
+              <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
+              <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+
+              <!-- Floating Sparkle Badges -->
+              <div class="float-badge badge-top-left">
+                <i class="bi bi-moon-stars-fill me-1"></i> Dark Moon Glow
+              </div>
+              <div class="float-badge badge-bottom-right">
+                <i class="bi bi-vinyl-fill me-1"></i> Birthday Star ✨
+              </div>
+
+              <!-- Polaroid / Photocard Frame -->
+              <div class="hero-photo-card">
+                <div class="holo-sheen" id="heroHoloSheen"></div>
+                <div class="photo-frame-inner">
+                  <img
+                    src="assets/georgina.jpg"
+                    alt="Foto de Georgina sonriendo"
+                    class="hero-photo-img"
+                  />
+                  <div class="photo-vignette"></div>
+                </div>
+                <div class="photo-caption d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="caption-script">Georgina</span>
+                    <small class="d-block caption-meta">POLAROID LOVE • EDICIÓN ESPECIAL</small>
+                  </div>
+                  <button
+                    id="likePhotoBtn"
+                    class="btn-heart-react"
+                    type="button"
+                    aria-label="Dar cariño a la foto"
+                    title="¡Enviar estrellas!"
+                  >
+                    <i class="bi bi-heart-fill"></i>
+                    <span id="heartCount">7</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <div class="text-center mt-5 pt-2">
+          <a href="#soundtrack" class="scroll-cue" aria-label="Bajar a la siguiente sección">
+            <span class="d-block small mb-1 opacity-75">Desliza para descubrir tu sorpresa</span>
+            <i class="bi bi-chevron-double-down bounce-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         2. FAVORITE SONG & TURNTABLE SHOWCASE
+         ------------------------------------------------------- -->
+    <section id="soundtrack" class="section-pad">
+      <div class="container">
+        <div class="section-header text-center mb-5 reveal-on-scroll">
+          <span class="section-kicker">TRACK 01 • SOUNDTRACK ESPECIAL</span>
+          <h2 class="section-title">Tu Canción Favorita</h2>
+          <p class="section-subtitle mx-auto">
+            Sabemos que amas a ENHYPEN, pero hoy también tenía que sonar <strong>esa canción especial</strong>
+            que no puede faltar en tu playlist. ¡Dale play para acompañar toda la carta!
+          </p>
+        </div>
+
+        <div class="row justify-content-center reveal-on-scroll">
+          <div class="col-xl-10">
+            <div class="soundtrack-card glass-panel p-4 p-md-5">
+              <div class="row align-items-center gy-4">
+                <!-- Left: Spinning Vinyl Disc -->
+                <div class="col-md-5 text-center">
+                  <div class="vinyl-stage mx-auto">
+                    <div class="vinyl-disc" id="vinylDisc">
+                      <div class="vinyl-grooves"></div>
+                      <div class="vinyl-label">
+                        <img src="assets/georgina.jpg" alt="Georgina Vinyl Label" />
+                        <div class="vinyl-hole"></div>
+                      </div>
+                    </div>
+                    <div class="vinyl-tonearm" id="vinylTonearm" aria-hidden="true"></div>
+                  </div>
+
+                  <!-- Equalizer Visualizer -->
+                  <div class="eq-bars mt-4 justify-content-center" id="eqBars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <!-- Right: Player Controls & YouTube Embed -->
+                <div class="col-md-7">
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                    <span class="badge rounded-pill track-badge">
+                      <i class="bi bi-music-note-list me-1"></i> REPRODUCTOR DE CUMPLEAÑOS
+                    </span>
+                    <span class="small text-muted-light" id="playerStatusText">Listo para reproducir</span>
+                  </div>
+
+                  <h3 class="song-title mb-1" id="songTitleDisplay">Tu Canción Favorita ✨</h3>
+                  <p class="song-artist mb-3" id="songArtistDisplay">
+                    Elegida especialmente para ti • YouTube Music
+                  </p>
+
+                  <!-- Progress Bar -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between small text-muted-light mb-1">
+                      <span id="currentTimeLabel">0:00</span>
+                      <span id="durationTimeLabel">--:--</span>
+                    </div>
+                    <div class="progress custom-progress" id="musicProgressWrapper" role="progressbar" aria-label="Progreso de canción">
+                      <div class="progress-bar progress-bar-celestial" id="musicProgressBar" style="width: 0%"></div>
+                    </div>
+                  </div>
+
+                  <!-- Transport Controls -->
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <button id="playPauseBtn" class="btn btn-celestial rounded-pill px-4" type="button">
+                      <i class="bi bi-play-fill me-1" id="playPauseIcon"></i>
+                      <span id="playPauseLabel">Reproducir</span>
+                    </button>
+
+                    <button id="restartSongBtn" class="btn btn-glass rounded-circle control-circle" type="button" title="Reiniciar canción" aria-label="Reiniciar canción">
+                      <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+
+                    <button id="muteToggleBtn" class="btn btn-glass rounded-circle control-circle" type="button" title="Silenciar / Activar sonido" aria-label="Silenciar">
+                      <i class="bi bi-volume-up-fill" id="muteIcon"></i>
+                    </button>
+
+                    <div class="volume-slider-wrap d-flex align-items-center gap-2 ms-1">
+                      <input
+                        type="range"
+                        class="form-range custom-range"
+                        id="volumeSlider"
+                        min="0"
+                        max="100"
+                        value="80"
+                        aria-label="Volumen"
+                      />
+                    </div>
+
+                    <button
+                      class="btn btn-outline-light btn-sm rounded-pill ms-auto"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#videoPlayerCollapse"
+                      aria-expanded="true"
+                      aria-controls="videoPlayerCollapse"
+                    >
+                      <i class="bi bi-youtube text-danger me-1"></i> Video
+                    </button>
+                  </div>
+
+                  <!-- Collapsible Video / Spotify Embed -->
+                  <div class="collapse show" id="videoPlayerCollapse">
+                    <div class="yt-frame-wrapper ratio ratio-16x9 mb-3" id="ytFrameBox">
+                      <div id="ytPlayerMount"></div>
+                    </div>
+                    <!-- Official Spotify Embed (shown automatically if YouTube blocks embedding) -->
+                    <div id="spotifyFallbackBox" class="d-none mb-3">
+                      <iframe
+                        style="border-radius: 14px;"
+                        src="https://open.spotify.com/embed/track/7x9aauaA9cu6tyfpHnqDLo?utm_source=generator&theme=0"
+                        width="100%"
+                        height="152"
+                        frameborder="0"
+                        allowfullscreen
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"
+                        title="Jung Kook - Seven (feat. Latto) en Spotify"
+                      ></iframe>
+                    </div>
+                  </div>
+
+                  <!-- Hidden Local Audio Support (auto-detects assets/cancion.mp3 or manual MP3 selection) -->
+                  <audio id="localAudioPlayer" preload="metadata" class="d-none">
+                    <source src="assets/cancion.mp3" type="audio/mpeg" />
+                  </audio>
+                  <input type="file" id="localMp3Input" accept="audio/*" class="d-none" />
+
+                  <!-- Fallback / Direct YouTube Notice -->
+                  <div id="ytFallbackAlert" class="alert alert-celestial d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 px-3 mb-0 small">
+                    <span>
+                      <i class="bi bi-info-circle me-1"></i>
+                      <span id="ytFallbackMsg">Reproduciendo desde YouTube. Si prefieres, puedes abrirla en YouTube o cargar un MP3.</span>
+                    </span>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button id="loadMp3Btn" class="btn btn-sm btn-glass rounded-pill" type="button" title="Seleccionar archivo MP3 desde tu PC">
+                        <i class="bi bi-file-earmark-music me-1"></i>Cargar MP3
+                      </button>
+                      <button id="chimePlayBtn" class="btn btn-sm btn-glass rounded-pill" type="button">
+                        <i class="bi bi-music-note me-1"></i>Melodía Chime
+                      </button>
+                      <a
+                        href="https://www.youtube.com/watch?v=ILopXctFgZU"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-sm btn-danger rounded-pill"
+                      >
+                        <i class="bi bi-box-arrow-up-right me-1"></i>Abrir en YouTube
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         3. THE HEARTFELT BIRTHDAY LETTER (Interactive Chapters)
+         ------------------------------------------------------- -->
+    <section id="carta" class="section-pad">
+      <div class="container">
+        <div class="section-header text-center mb-5 reveal-on-scroll">
+          <span class="section-kicker">CARTA ABIERTA • DE AMISTAD</span>
+          <h2 class="section-title">Palabras Para Ti, Georgina</h2>
+          <p class="section-subtitle mx-auto">
+            Puedes leerla capítulo por capítulo o desplegarla completa. Cada línea lleva los mejores deseos para tu nuevo año.
+          </p>
+        </div>
+
+        <div class="row justify-content-center reveal-on-scroll">
+          <div class="col-lg-10 col-xl-9">
+            <div class="letter-paper">
+              <!-- Decorative Corner Ornaments -->
+              <div class="paper-corner corner-tl" aria-hidden="true">✦</div>
+              <div class="paper-corner corner-tr" aria-hidden="true">✦</div>
+              <div class="paper-corner corner-bl" aria-hidden="true">✦</div>
+              <div class="paper-corner corner-br" aria-hidden="true">✦</div>
+
+              <!-- Top Stationery Header -->
+              <div class="letter-header d-flex flex-wrap justify-content-between align-items-center gap-3 pb-4 mb-4">
+                <div>
+                  <span class="letter-stamp-label">PARA: GEORGINA ✨</span>
+                  <h3 class="letter-heading mb-0">Querida amiga,</h3>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button id="toggleFullLetterBtn" class="btn btn-sm btn-letter-outline rounded-pill px-3" type="button">
+                    <i class="bi bi-book me-1"></i>Ver carta completa
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chapter Navigation (Bootstrap Nav Pills) -->
+              <ul class="nav nav-pills letter-pills justify-content-center gap-2 mb-4" id="letterTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="cap1-tab" data-bs-toggle="pill" data-bs-target="#cap1" type="button" role="tab">
+                    I. Tu Luz
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="cap2-tab" data-bs-toggle="pill" data-bs-target="#cap2" type="button" role="tab">
+                    II. Tu Amistad
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="cap3-tab" data-bs-toggle="pill" data-bs-target="#cap3" type="button" role="tab">
+                    III. Tu Nuevo Año
+                  </button>
+                </li>
+              </ul>
+
+              <!-- Tabbed Letter Chapters -->
+              <div class="tab-content letter-body" id="letterTabsContent">
+                <!-- Chapter 1 -->
+                <div class="tab-pane fade show active" id="cap1" role="tabpanel" aria-labelledby="cap1-tab">
+                  <p class="letter-dropcap">
+                    ¡Muy feliz cumpleaños, Georgina! Hoy es uno de esos días en los que vale la pena
+                    frenar un ratito el ritmo de todo, respirar hondo y celebrar lo bonito que es
+                    coincidir contigo en esta vida. No todos los días cumple años alguien que logra
+                    iluminar el ambiente simplemente con su manera de ser, su sonrisa tranquila y esa
+                    energía tan genuina que transmites.
+                  </p>
+                  <p>
+                    Me encanta cómo siempre mantienes tu esencia auténtica: esa mezcla de dulzura,
+                    buen humor, pasión por lo que te gusta —desde tus canciones favoritas hasta cada
+                    era de <strong>ENHYPEN</strong>— y esa chispa especial que hace que cualquier
+                    charla contigo se vuelva un buen recuerdo.
+                  </p>
+                  <div class="text-end mt-4 chapter-nav-btn">
+                    <button class="btn btn-sm btn-letter-next rounded-pill px-3" data-next-tab="cap2-tab" type="button">
+                      Siguiente capítulo <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="tab-pane fade" id="cap2" role="tabpanel" aria-labelledby="cap2-tab">
+                  <p class="letter-dropcap">
+                    Dicen que un guion —justo como el <strong>hyphen (—)</strong>— sirve para unir
+                    palabras distintas y darles un significado nuevo. Así siento que funciona una
+                    verdadera amistad: conecta momentos cotidianos, risas inesperadas y conversaciones
+                    sinceras hasta convertirlos en historias que siempre da gusto recordar.
+                  </p>
+                  <p>
+                    Gracias por ser una gran amiga, por los momentos compartidos, por las ocurrencias,
+                    por escuchar y por estar. Ojalá nunca dudes de lo valiosa que eres ni de lo mucho
+                    que sumas en la vida de quienes te rodean. Mereces amistades leales, calma en el
+                    corazón y días llenos de motivos para sonreír exactamente como en esa foto.
+                  </p>
+                  <div class="d-flex justify-content-between mt-4 chapter-nav-btn">
+                    <button class="btn btn-sm btn-letter-outline rounded-pill px-3" data-next-tab="cap1-tab" type="button">
+                      <i class="bi bi-arrow-left me-1"></i> Anterior
+                    </button>
+                    <button class="btn btn-sm btn-letter-next rounded-pill px-3" data-next-tab="cap3-tab" type="button">
+                      Siguiente capítulo <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="tab-pane fade" id="cap3" role="tabpanel" aria-labelledby="cap3-tab">
+                  <p class="letter-dropcap">
+                    Para este nuevo año que hoy estrenas, te deseo todo lo que te haga brillar de verdad:
+                    salud, metas cumplidas, viajes increíbles, conciertos soñados con el lightstick en alto,
+                    nuevas canciones que te pongan la piel chinita y aventuras que te sorprendan para bien.
+                  </p>
+                  <p>
+                    Que cada desafío te encuentre fuerte, que cada sueño encuentre su camino y que nunca
+                    te falte música bonita, abrazos sinceros ni razones para celebrar quién eres.
+                    <strong>¡Disfruta muchísimo tu día, Georgina!</strong> Hoy todas las estrellas brillan por ti.
+                  </p>
+
+                  <!-- Signature Block -->
+                  <div class="letter-signature mt-4 pt-3 d-flex flex-wrap justify-content-between align-items-end gap-3">
+                    <div>
+                      <span class="d-block small opacity-75">Con muchísimo cariño y admiración,</span>
+                      <span class="signature-script">Tu amigo que te desea lo mejor ✨</span>
+                    </div>
+                    <button id="sealWishBtn" class="btn btn-celestial rounded-pill px-4" type="button">
+                      <i class="bi bi-stars me-2"></i>Guardar este abrazo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         4. ENHYPEN INSPIRED: 7 STARS / 7 BIRTHDAY WISHES FLIP CARDS
+         ------------------------------------------------------- -->
+    <section id="siete-estrellas" class="section-pad">
+      <div class="container">
+        <div class="section-header text-center mb-4 reveal-on-scroll">
+          <span class="section-kicker">CONNECT • DISCOVER • GROW</span>
+          <h2 class="section-title">Las 7 Estrellas de tus Deseos</h2>
+          <p class="section-subtitle mx-auto">
+            Inspiradas en la vibra de las 7 estrellas de <strong>ENHYPEN</strong>.
+            Toca cada tarjeta para voltearla y descubrir un deseo especial. ¡Descúbrelas todas para desbloquear una sorpresa!
+          </p>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="row justify-content-center mb-5 reveal-on-scroll">
+          <div class="col-md-8 col-lg-6">
+            <div class="glass-panel p-3 px-4">
+              <div class="d-flex justify-content-between align-items-center mb-2 small">
+                <span><i class="bi bi-stars text-accent me-1"></i>Colección ENGENE de Deseos</span>
+                <strong id="wishesCounter">0 / 7 descubiertos</strong>
+              </div>
+              <div class="progress custom-progress" role="progressbar" aria-label="Deseos descubiertos">
+                <div class="progress-bar progress-bar-celestial" id="wishesProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Interactive 3D Flip Cards Grid -->
+        <div class="row g-4 justify-content-center" id="wishesGrid">
+          <!-- Card 1 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="1" tabindex="0" role="button" aria-label="Descubrir estrella 1">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">01 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-camera2"></i></div>
+                  <h4 class="wish-era">Polaroid Love</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #1</span>
+                  <h5>Recuerdos Eternos</h5>
+                  <p>Que este año te regale momentos tan bonitos que quieras enmarcarlos como una Polaroid para siempre.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="2" tabindex="0" role="button" aria-label="Descubrir estrella 2">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">02 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-moon-stars"></i></div>
+                  <h4 class="wish-era">Moonstruck</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #2</span>
+                  <h5>Magia Cotidiana</h5>
+                  <p>Que incluso los días simples tengan un toque de magia, paz bonita y cielos estrellados para ti.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="3" tabindex="0" role="button" aria-label="Descubrir estrella 3">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">03 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-fire"></i></div>
+                  <h4 class="wish-era">Fever</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #3</span>
+                  <h5>Pasión Imparable</h5>
+                  <p>Que nunca se apague esa energía y entusiasmo que le pones a tus sueños, proyectos y pasatiempos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="4" tabindex="0" role="button" aria-label="Descubrir estrella 4">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">04 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-stars"></i></div>
+                  <h4 class="wish-era">Drunk-Dazed</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #4</span>
+                  <h5>Risas sin Fin</h5>
+                  <p>Que tengas fiestas inolvidables, salidas espontáneas y ataques de risa con la gente que más quieres.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="5" tabindex="0" role="button" aria-label="Descubrir estrella 5">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">05 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-gem"></i></div>
+                  <h4 class="wish-era">Bite Me</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #5</span>
+                  <h5>Fuerza y Estilo</h5>
+                  <p>Que sigas pisando fuerte, confiando en tu talento y recordando siempre que eres única e irrepetible.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="6" tabindex="0" role="button" aria-label="Descubrir estrella 6">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">06 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-suit-heart"></i></div>
+                  <h4 class="wish-era">XO (Say Yes)</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #6</span>
+                  <h5>Sí a lo Bueno</h5>
+                  <p>Que la vida te diga “SÍ” a cada oportunidad soñada, a cada viaje pendiente y a cada meta del corazón.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="col-sm-6 col-lg-4 col-xl-3 reveal-on-scroll">
+            <div class="wish-card" data-wish-id="7" tabindex="0" role="button" aria-label="Descubrir estrella 7">
+              <div class="wish-card-inner">
+                <div class="wish-front">
+                  <span class="wish-num">07 / 07</span>
+                  <div class="wish-icon-ring"><i class="bi bi-ticket-perforated"></i></div>
+                  <h4 class="wish-era">Sweet Venom</h4>
+                  <span class="wish-tap-hint">Toca para voltear ✦</span>
+                </div>
+                <div class="wish-back">
+                  <span class="wish-back-tag">DESEO #7</span>
+                  <h5>Conciertos & Sueños</h5>
+                  <p>Que pronto cantes tus canciones favoritas a todo pulmón y vivas cada etapa con alegría desbordante.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         5. COLLECTIBLE PHOTOCARD & GOOD VIBES JAR
+         ------------------------------------------------------- -->
+    <section id="photocard-zone" class="section-pad">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <!-- Left: Collectible Photocard Preview -->
+          <div class="col-lg-6 reveal-on-scroll">
+            <div class="glass-panel h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
+              <div>
+                <span class="section-kicker">EDICIÓN LIMITADA 1 DE 1</span>
+                <h3 class="section-title fs-2 mb-3">Tu Photocard Oficial</h3>
+                <p class="text-muted-light mb-4">
+                  Como buena fan del K-Pop, ¡no podías quedarte sin tu propia photocard holográfica de cumpleaños!
+                  Ábrela para girarla, ver el reverso autografiado y cambiar el marco de edición.
+                </p>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row align-items-center gap-4 my-3">
+                <div class="mini-pc-preview" data-bs-toggle="modal" data-bs-target="#photocardModal" role="button" tabindex="0">
+                  <img src="assets/georgina.jpg" alt="Mini Photocard Georgina" />
+                  <div class="mini-pc-glare"></div>
+                  <span class="mini-pc-tag">SSR • G-DAY</span>
+                </div>
+                <div>
+                  <ul class="list-unstyled small text-muted-light mb-3 d-grid gap-2">
+                    <li><i class="bi bi-check2-circle text-accent me-2"></i>Efecto holográfico interactivo 3D</li>
+                    <li><i class="bi bi-check2-circle text-accent me-2"></i>3 estilos: Dark Moon, Periwinkle, Gold</li>
+                    <li><i class="bi bi-check2-circle text-accent me-2"></i>Reverso con dedicatoria coleccionable</li>
+                  </ul>
+                  <button
+                    class="btn btn-celestial rounded-pill px-4"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#photocardModal"
+                  >
+                    <i class="bi bi-stars me-2"></i>Inspeccionar Photocard
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Frasco de Buena Vibra (Interactive Random Note Dispenser) -->
+          <div class="col-lg-6 reveal-on-scroll">
+            <div class="glass-panel h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
+              <div>
+                <span class="section-kicker">CAPSULA INTERACTIVA</span>
+                <h3 class="section-title fs-2 mb-3">Frasco de Buena Vibra</h3>
+                <p class="text-muted-light mb-4">
+                  Cada vez que presiones el botón, saldrá una nota distinta con algo genial para recordar hoy y cualquier día del año.
+                </p>
+              </div>
+
+              <div class="vibe-note-box p-4 my-3 text-center" id="vibeNoteBox">
+                <i class="bi bi-quote fs-2 text-accent opacity-75"></i>
+                <p class="vibe-note-text my-2" id="vibeNoteText">
+                  “Tienes una vibra tan bonita que haces que cualquier lugar se sienta más cálido y alegre.”
+                </p>
+                <span class="badge rounded-pill track-badge" id="vibeNoteCounter">Nota 1 de 8</span>
+              </div>
+
+              <div class="d-flex justify-content-center">
+                <button id="nextVibeBtn" class="btn btn-glass rounded-pill px-4 py-2" type="button">
+                  <i class="bi bi-shuffle me-2"></i>Sacar otra nota bonita ✨
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         6. INTERACTIVE BIRTHDAY CAKE (Blow Out the Candles!)
+         ------------------------------------------------------- -->
+    <section id="pastel" class="section-pad">
+      <div class="container">
+        <div class="section-header text-center mb-5 reveal-on-scroll">
+          <span class="section-kicker">MOMENTO DEL DESEO</span>
+          <h2 class="section-title">¡Pide un Deseo y Sopla las Velas!</h2>
+          <p class="section-subtitle mx-auto">
+            Cierra los ojos, pide tu deseo más bonito y toca cada velita (o usa el botón para soplarlas todas juntas) 🎂✨
+          </p>
+        </div>
+
+        <div class="row justify-content-center reveal-on-scroll">
+          <div class="col-lg-8">
+            <div class="cake-stage glass-panel p-4 p-md-5 text-center">
+              <!-- Live Wish Status Banner -->
+              <div id="cakeStatusBanner" class="cake-banner mb-4">
+                <i class="bi bi-fire text-warning me-2"></i>
+                <span id="candlesRemainingText">Quedan 7 velitas encendidas</span>
+              </div>
+
+              <!-- Detailed CSS Birthday Cake with 7 Interactive Candles -->
+              <div class="cake-container mx-auto my-4" id="cakeContainer">
+                <!-- Candles Row -->
+                <div class="candles-row" id="candlesRow">
+                  <button class="candle" data-candle="1" type="button" aria-label="Soplar vela 1">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="2" type="button" aria-label="Soplar vela 2">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="3" type="button" aria-label="Soplar vela 3">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="4" type="button" aria-label="Soplar vela 4">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="5" type="button" aria-label="Soplar vela 5">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="6" type="button" aria-label="Soplar vela 6">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                  <button class="candle" data-candle="7" type="button" aria-label="Soplar vela 7">
+                    <span class="flame"></span><span class="smoke"></span><span class="wick"></span>
+                  </button>
+                </div>
+
+                <!-- Top Tier -->
+                <div class="cake-tier tier-top">
+                  <div class="icing-drip"></div>
+                  <div class="cake-sprinkles"></div>
+                  <span class="cake-monogram">G ✨</span>
+                </div>
+
+                <!-- Bottom Tier -->
+                <div class="cake-tier tier-bottom">
+                  <div class="icing-drip"></div>
+                  <div class="cake-ribbon">FELIZ CUMPLEAÑOS</div>
+                </div>
+
+                <!-- Cake Plate -->
+                <div class="cake-plate"></div>
+              </div>
+
+              <!-- Wish Fulfilled Message (Hidden until all candles blown) -->
+              <div id="wishGrantedBox" class="wish-granted-box d-none my-3 animate__animated animate__zoomIn">
+                <h4 class="gradient-name mb-1">¡Tu deseo ya va camino a las estrellas! 🌠</h4>
+                <p class="mb-0 small text-muted-light">
+                  Que este año supere todas tus expectativas, Georgina. ¡A celebrar en grande!
+                </p>
+              </div>
+
+              <!-- Cake Action Buttons -->
+              <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <button id="blowAllBtn" class="btn btn-celestial rounded-pill px-4" type="button">
+                  <i class="bi bi-wind me-2"></i>Soplar todas las velas
+                </button>
+                <button id="micBlowBtn" class="btn btn-glass rounded-pill px-4" type="button">
+                  <i class="bi bi-mic-fill me-2"></i>Soplar con micrófono
+                </button>
+                <button id="relightBtn" class="btn btn-outline-light rounded-pill px-4 d-none" type="button">
+                  <i class="bi bi-arrow-repeat me-2"></i>Volver a encender
+                </button>
+              </div>
+              <small id="micHint" class="d-block mt-2 text-muted-light d-none">
+                🎙️ Micrófono activo: ¡sopla cerca de tu dispositivo para apagar las velas!
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         FOOTER
+         ------------------------------------------------------- -->
+    <footer class="footer-section py-5 text-center">
+      <div class="container">
+        <div class="footer-moon mb-2">☾ — ☽</div>
+        <h3 class="footer-title mb-2">¡Que tengas el cumpleaños más bonito, Georgina!</h3>
+        <p class="text-muted-light small mb-4">
+          Diseñado con muchísimo detalle, cariño y vibra estelar especialmente para ti ✨
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <button id="footerFireworksBtn" class="btn btn-celestial rounded-pill px-4" type="button">
+            <i class="bi bi-stars me-2"></i>¡Lanzar Fuegos Artificiales!
+          </button>
+          <a href="#hero" class="btn btn-glass rounded-pill px-4">
+            <i class="bi bi-arrow-up me-1"></i>Volver arriba
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FLOATING MINI MUSIC PLAYER BAR (Bottom Right)
+       ========================================================= -->
+  <div id="floatingPlayer" class="floating-player glass-nav">
+    <div class="mini-disc" id="miniDisc">
+      <img src="assets/georgina.jpg" alt="Mini Disc" />
+    </div>
+    <div class="mini-track-info">
+      <div class="mini-track-title text-truncate" id="miniSongTitle">Tu Canción Favorita</div>
+      <div class="mini-track-sub" id="miniTrackSub">Toca play para escuchar</div>
+    </div>
+    <button id="miniPlayBtn" class="btn btn-celestial-sm rounded-circle" type="button" aria-label="Reproducir o pausar">
+      <i class="bi bi-play-fill" id="miniPlayIcon"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: INTERACTIVE COLLECTIBLE PHOTOCARD
+       ========================================================= -->
+  <div class="modal fade" id="photocardModal" tabindex="-1" aria-labelledby="photocardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-celestial">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="photocardModalLabel">
+            <i class="bi bi-stars text-accent me-2"></i>Photocard Edición Cumpleaños
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center pt-3 pb-4">
+          <!-- Flippable Collectible Card -->
+          <div class="collectible-pc-scene mx-auto mb-4">
+            <div class="collectible-pc pc-style-darkmoon" id="collectibleCard">
+              <!-- Front -->
+              <div class="pc-face pc-front">
+                <div class="pc-holo-layer"></div>
+                <div class="pc-top-meta">
+                  <span>G—DAY SPECIAL</span>
+                  <span>SSR ★</span>
+                </div>
+                <div class="pc-photo-box">
+                  <img src="assets/georgina.jpg" alt="Photocard Georgina" />
+                </div>
+                <div class="pc-bottom-meta">
+                  <span class="pc-name">GEORGINA</span>
+                  <span class="pc-sub">ENGENE • BIRTHDAY EDITION</span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="pc-face pc-back">
+                <div class="pc-back-inner">
+                  <div class="pc-back-emblem">☾ — ☽</div>
+                  <h5 class="pc-back-title">HAPPY BIRTHDAY</h5>
+                  <p class="pc-back-note">
+                    “Para una amiga increíble que siempre brilla con luz propia. Que este nuevo capítulo esté lleno de música, alegría y sueños cumplidos.”
+                  </p>
+                  <div class="pc-autograph">Georgina ★</div>
+                  <div class="pc-barcode" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <small class="opacity-75">NO. 001 / 001 • LIMITED FRIENDSHIP VER.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls: Flip & Frame Theme -->
+          <div class="d-flex justify-content-center gap-2 mb-3">
+            <button id="flipPcBtn" class="btn btn-celestial btn-sm rounded-pill px-3" type="button">
+              <i class="bi bi-arrow-repeat me-1"></i>Voltear Photocard
+            </button>
+          </div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Estilo de Photocard">
+            <button type="button" class="btn btn-outline-light active pc-style-btn" data-pc-style="pc-style-darkmoon">Dark Moon</button>
+            <button type="button" class="btn btn-outline-light pc-style-btn" data-pc-style="pc-style-periwinkle">Periwinkle</button>
+            <button type="button" class="btn btn-outline-light pc-style-btn" data-pc-style="pc-style-gold">Starlight Gold</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: SECRET BONUS UNLOCKED (All 7 Stars Flipped)
+       ========================================================= -->
+  <div class="modal fade" id="secretBonusModal" tabindex="-1" aria-labelledby="secretBonusLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-celestial text-center p-3">
+        <div class="modal-header border-0 justify-content-end pb-0">
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-0 pb-4 px-4">
+          <div class="secret-trophy mb-3">🌟</div>
+          <span class="badge rounded-pill track-badge mb-2">LOGRO DESBLOQUEADO • 7/7</span>
+          <h3 class="gradient-name mb-3" id="secretBonusLabel">¡Todas las Estrellas Alineadas!</h3>
+          <p class="text-muted-light mb-4">
+            Desbloqueaste los 7 deseos de cumpleaños. Como bonus secreto:
+            <strong>te espera un abrazo gigante y el deseo oficial de que este sea tu mejor año hasta ahora</strong>.
+            ¡Nunca cambies tu forma tan linda de ser, Georgina!
+          </p>
+          <button class="btn btn-celestial rounded-pill px-4" data-bs-dismiss="modal" id="secretCelebrateBtn" type="button">
+            <i class="bi bi-stars me-2"></i>¡A seguir celebrando!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOOTSTRAP TOAST CONTAINER
+       ========================================================= -->
+  <div class="toast-container position-fixed top-0 end-0 p-3 mt-5" style="z-index: 1090;">
+    <div id="birthdayToast" class="toast toast-celestial align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="birthdayToastBody">
+          ✨ ¡Feliz cumpleaños, Georgina!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- Custom App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
