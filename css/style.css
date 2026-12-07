@@ -57,20 +57,39 @@ html[data-theme="periwinkle"] {
    -------------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   background: radial-gradient(circle at 20% 0%, var(--bg-surface) 0%, var(--bg-deep) 65%);
   color: var(--text-main);
-  overflow-x: hidden;
-  min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100dvh;
   transition: background 0.6s ease;
 }
 
+/* Lock both html and body cleanly while intro envelope is visible on mobile & desktop */
+html.intro-locked,
 body.intro-locked {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overscroll-behavior: none;
+}
+
+body.intro-locked #mainExperience,
+body.intro-locked #mainNavbar,
+body.intro-locked #floatingPlayer {
+  visibility: hidden;
+  height: 0;
+  max-height: 0;
   overflow: hidden;
-  height: 100vh;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none;
 }
 
 #starfieldCanvas,
@@ -90,14 +109,21 @@ body.intro-locked {
   z-index: 1080;
 }
 
-/* Ambient Orbs */
-.ambient-orb {
+/* Ambient Orbs clipped inside fixed viewport layer */
+.ambient-bg {
   position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-orb {
+  position: absolute;
   border-radius: 50%;
   filter: blur(110px);
   opacity: 0.38;
   pointer-events: none;
-  z-index: 0;
   transition: background 0.8s ease;
 }
 
@@ -139,6 +165,10 @@ nav,
 footer {
   position: relative;
   z-index: 2;
+}
+
+main {
+  overflow-x: clip;
 }
 
 .text-muted-light {
@@ -258,19 +288,29 @@ footer {
 .intro-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100dvh;
   z-index: 1060;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 1.25rem 0;
   background: radial-gradient(circle at center, #131a35 0%, #05070f 75%);
-  transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+  transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
 }
 
 .intro-overlay.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(1.06);
+  transform: scale(1.03);
+}
+
+.intro-overlay.is-removed {
+  display: none !important;
 }
 
 .hyphen-badge {
@@ -1880,6 +1920,54 @@ footer {
 }
 
 /* Mobile Polish */
+@media (max-width: 767.98px) {
+  .section-pad {
+    padding: 3.5rem 0;
+  }
+
+  .hero-typewriter {
+    min-height: 4.8rem;
+  }
+
+  .portrait-stage {
+    width: min(300px, 78vw);
+  }
+
+  .orbit-ring-1 {
+    inset: -14px;
+  }
+
+  .orbit-ring-2 {
+    inset: -26px;
+  }
+
+  .badge-top-left {
+    left: 2px;
+    top: -10px;
+  }
+
+  .badge-bottom-right {
+    right: 2px;
+    bottom: 18px;
+  }
+
+  .tier-top {
+    width: min(196px, 66%);
+  }
+
+  .tier-bottom {
+    width: min(264px, 88%);
+  }
+
+  .cake-plate {
+    width: min(300px, 98%);
+  }
+
+  .footer-section {
+    padding-bottom: 6.5rem !important;
+  }
+}
+
 @media (max-width: 575.98px) {
   .floating-player {
     left: 12px;
@@ -1889,8 +1977,8 @@ footer {
   }
 
   .envelope-wrapper {
-    width: 276px;
-    height: 192px;
+    width: 266px;
+    height: 186px;
   }
 
   .candles-row {

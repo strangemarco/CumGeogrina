@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="starlight">
+<html lang="es" data-theme="starlight" class="intro-locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,10 +44,12 @@
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Gradient Orbs -->
-  <div class="ambient-orb orb-1" aria-hidden="true"></div>
-  <div class="ambient-orb orb-2" aria-hidden="true"></div>
-  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <!-- Ambient Gradient Orbs (clipped inside fixed container so they never cause mobile overflow) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
 
   <!-- =========================================================
        INTRO OVERLAY: LUXURY WAX-SEALED ENVELOPE

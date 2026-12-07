@@ -75,10 +75,14 @@
     let stars = [];
     let shooters = [];
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const count = Math.min(160, Math.floor((w * h) / 9500));
+    function resize(force = false) {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      // Ignore small height jitters from mobile address bar show/hide while scrolling
+      if (!force && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 140) return;
+      w = canvas.width = nextW;
+      h = canvas.height = nextH;
+      const count = Math.min(140, Math.floor((w * h) / 10000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -145,8 +149,8 @@
       requestAnimationFrame(render);
     }
 
-    resize();
-    window.addEventListener('resize', resize);
+    resize(true);
+    window.addEventListener('resize', () => resize(false));
     render();
   }
 
@@ -929,10 +933,18 @@
     }
 
     setTimeout(() => {
-      overlay?.classList.add('is-hidden');
+      document.documentElement.classList.remove('intro-locked');
       document.body.classList.remove('intro-locked');
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      overlay?.classList.add('is-hidden');
+      initScrollReveal();
+      initTypewriter();
       showToast('🎉 ¡Feliz cumpleaños, Georgina! Bienvenida a tu carta especial.');
-    }, 1150);
+
+      setTimeout(() => {
+        overlay?.classList.add('is-removed');
+      }, 900);
+    }, 1050);
   }
 
   function initIntro() {
@@ -1326,12 +1338,28 @@
   /* ------------------------------------------------------------------------
      12. SCROLL REVEAL (INTERSECTION OBSERVER)
      ------------------------------------------------------------------------ */
+  let scrollRevealInitialized = false;
+
   function initScrollReveal() {
+    if (scrollRevealInitialized) return;
+    scrollRevealInitialized = true;
+
     const items = $$('.reveal-on-scroll');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
       return;
     }
+
+    const revealIfInView = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.05) {
+          el.classList.add('is-visible');
+        }
+      });
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1342,20 +1370,23 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.05 }
     );
 
     items.forEach((el) => observer.observe(el));
+    // Immediately reveal elements already visible on screen (Hero)
+    requestAnimationFrame(revealIfInView);
+    window.addEventListener('scroll', revealIfInView, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
      INIT ALL
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
+    window.scrollTo(0, 0);
     initStarfield();
     initFxCanvas();
     initIntro();
-    initTypewriter();
     initHeroTiltAndHeart();
     initThemeAndNav();
     initPlayerControls();
@@ -1363,6 +1394,5 @@
     initSevenStars();
     initPhotocardAndVibes();
     initBirthdayCake();
-    initScrollReveal();
   });
 })();
